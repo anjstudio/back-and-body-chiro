@@ -102,6 +102,21 @@ export default function BookingForm({ variant = 'full', defaultService }: Bookin
           lead_source: 'website',
           visit_reason: visitReason,
         });
+        if (['backandbodydoc.com', 'www.backandbodydoc.com'].includes(window.location.hostname.toLowerCase())) {
+          const w = window as AnalyticsWindow;
+          const digits = String(payload.phone || '').replace(/\D/g, '');
+          const e164 = digits.length === 10 ? `+1${digits}` : digits.length >= 10 ? `+${digits}` : '';
+          const udata: Record<string, string> = {};
+          if (payload.email) udata.email = String(payload.email).trim().toLowerCase();
+          if (e164) udata.phone_number = e164;
+          if (udata.email || udata.phone_number) w.gtag?.('set', 'user_data', udata);
+          w.gtag?.('event', 'conversion', {
+            send_to: 'AW-18232495989/w2WICOrrv8EdEPWe9_VD',
+            value: 67,
+            currency: 'USD',
+            transport_type: 'beacon',
+          });
+        }
         form.reset();
         // Track funnel event
         fetch('/api/funnel/event', {
