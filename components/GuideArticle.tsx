@@ -25,7 +25,8 @@ export default function GuideArticle({
     dateModified: updated,
     datePublished: updated,
     mainEntityOfPage: `https://backandbodydoc.com/guides/${slug}`,
-    author: { '@type': 'Person', name: 'Dr. Bradley Krawczyk', jobTitle: 'Doctor of Chiropractic' },
+    author: { '@type': 'Person', name: 'Dr. Bradley Krawczyk', jobTitle: 'Doctor of Chiropractic', url: 'https://backandbodydoc.com/dr-brad' },
+    reviewedBy: { '@type': 'Person', name: 'Dr. Bradley Krawczyk', jobTitle: 'Doctor of Chiropractic', url: 'https://backandbodydoc.com/dr-brad' },
     publisher: { '@type': 'Organization', name: 'Back and Body Chiropractic Center', url: 'https://backandbodydoc.com' },
   };
   return (
@@ -44,7 +45,8 @@ export default function GuideArticle({
           <ScrollReveal>
             <div className="prose-custom">
               {intro.map((p, i) => <p key={i}>{p}</p>)}
-              <p className="text-sm text-text/60">By Dr. Bradley Krawczyk, Back and Body Chiropractic Center, 55130 Van Dyke Ave #25, Shelby Township, MI. Updated {updated}.</p>
+              <p className="text-sm text-text/60">By <Link href="/dr-brad" className="text-mint font-semibold underline">Dr. Bradley Krawczyk</Link>, Back and Body Chiropractic Center, 55130 Van Dyke Ave #25, Shelby Township, MI. Published <time dateTime={updated}>{updated}</time>. Updated <time dateTime={updated}>{updated}</time>.</p>
+              <p className="text-sm text-text/60">Medically reviewed by <Link href="/dr-brad" className="text-mint font-semibold underline">Dr. Bradley Krawczyk, D.C.</Link></p>
             </div>
           </ScrollReveal>
           {items.map((it, n) => (

@@ -43,7 +43,7 @@ export default function FAQAccordion({ items, withSchema = true }: { items: FAQI
             onClick={() => setOpenIndex(openIndex === i ? null : i)}
             onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpenIndex(openIndex === i ? null : i); e.currentTarget.scrollIntoView({ block: 'nearest' }); } }}
           >
-            {item.question}
+            <h3 style={{ font: 'inherit', margin: 0 }}>{item.question}</h3>
             <div className="faq-q__icon">
               <PlusMinusIcon />
             </div>
