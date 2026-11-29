@@ -104,6 +104,9 @@ export default function GoogleAnalytics() {
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
           gtag('config', '${GA_ID}');
+          if (['backandbodydoc.com', 'www.backandbodydoc.com'].indexOf(location.hostname.toLowerCase()) !== -1) {
+            gtag('config', 'AW-18232495989', { allow_enhanced_conversions: true });
+          }
         `}
       </Script>
     </>
