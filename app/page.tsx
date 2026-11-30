@@ -286,7 +286,7 @@ export default function HomePage() {
               <ScrollReveal key={card.title}>
                 <div className="bg-white rounded-xl overflow-hidden shadow-[var(--shadow)] hover:shadow-[var(--shadow-lg)] hover:-translate-y-1 transition-all duration-300">
                   <div className="w-full h-[260px] relative">
-                    <Image src={card.img} alt={card.imgAlt} fill className="object-cover" />
+                    <Image src={card.img} alt={card.imgAlt} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
                   </div>
                   <div className="p-7">
                     <h3 className="text-[22px] font-bold text-teal mb-3" style={{ fontFamily: 'var(--font-heading)' }}>{card.title}</h3>
@@ -329,7 +329,7 @@ export default function HomePage() {
             <ScrollReveal>
               {/* Photo placeholder */}
               <div className="w-full max-w-[480px] aspect-[3/4] rounded-xl overflow-hidden -mt-10 relative z-[2] shadow-[var(--shadow-lg)] mb-7">
-                <Image src="/images/dr-bradley-krawczyk-about.webp" alt="Dr. Bradley Krawczyk, DC -- Chiropractor in Shelby Township, MI" fill className="object-cover object-top" />
+                <Image src="/images/dr-bradley-krawczyk-about.webp" alt="Dr. Bradley Krawczyk, DC -- Chiropractor in Shelby Township, MI" fill sizes="(max-width: 480px) 100vw, 480px" className="object-cover object-top" />
               </div>
               <h3 className="text-[30px] font-extrabold text-teal mt-7 mb-2" style={{ fontFamily: 'var(--font-heading)' }}>Dr. Bradley Krawczyk, D.C.</h3>
               <p className="text-sm text-[#888] mb-6 leading-relaxed">Founder &middot; Michigan State University &middot; Life University 2011 &middot; Macomb County Native &middot; 14+ Years</p>
@@ -389,7 +389,7 @@ export default function HomePage() {
             </ScrollReveal>
             <ScrollReveal delay=".1s">
               <div className="w-full h-[420px] rounded-xl overflow-hidden shadow-[var(--shadow)] relative">
-                <Image src="/images/dr-bradley-krawczyk-with-staff.webp" alt="Dr. Brad and the Back and Body Chiropractic team in Shelby Township" fill className="object-cover" />
+                <Image src="/images/dr-bradley-krawczyk-with-staff.webp" alt="Dr. Brad and the Back and Body Chiropractic team in Shelby Township" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
               </div>
             </ScrollReveal>
           </div>
