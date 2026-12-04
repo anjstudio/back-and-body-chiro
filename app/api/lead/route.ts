@@ -1,6 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { leadConfig } from '@/lib/lead-config'
 import { leadFirstTouchFields, leadReferrerFields } from '@/lib/firstTouchReferrer'
+import { checkLeadSpam, isMonitoringCanary } from '@/lib/leadSpamGuard'
+
+const ALLOWED_ORIGINS = [
+  'https://backandbodydoc.com',
+  'https://www.backandbodydoc.com',
+] as const
 
 export async function POST(req: NextRequest) {
   try {
@@ -16,19 +22,27 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    // ── Spam gate (Basin-equivalent behavioral filtering) ──────────────────
-    // 1. Honeypot: the hidden _gotcha field arrives as `hp` — humans never see
-    //    it, bots fill it. 2. Time-trap: form rendered -> submitted in under 3s
-    //    is automation. Silently return success so bots don't adapt; the lead
-    //    is NOT forwarded to the CRM workflow.
-    const elapsedMs = typeof body.form_ts === 'number' ? Date.now() - body.form_ts : null
-    if (body.hp) {
-      console.warn('[/api/lead] spam-drop: honeypot filled')
+    const clientIp = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || req.headers.get('x-real-ip')?.trim() || ''
+    const userAgent = req.headers.get('user-agent') || ''
+    const origin = req.headers.get('origin') || ''
+    const refererHeader = req.headers.get('referer') || ''
+
+    // ── Layered spam guard (honeypot, UA, origin, timing, gibberish, Tor, NANP phone) ──
+    const spamCheck = await checkLeadSpam({
+      body,
+      origin,
+      referer: refererHeader,
+      userAgent,
+      clientIp,
+      allowedOrigins: ALLOWED_ORIGINS,
+    })
+    if (spamCheck.action === 'silent_drop') {
+      console.warn('[/api/lead] spam-drop', JSON.stringify({ reason: spamCheck.reason, ts: Date.now() }))
       return NextResponse.json({ success: true })
     }
-    if (elapsedMs !== null && elapsedMs >= 0 && elapsedMs < 3000) {
-      console.warn(`[/api/lead] spam-drop: submitted in ${elapsedMs}ms`)
-      return NextResponse.json({ success: true })
+    if (spamCheck.action === 'reject_400') {
+      console.warn('[/api/lead] validation-reject', JSON.stringify({ reason: spamCheck.reason, ts: Date.now() }))
+      return NextResponse.json({ success: false, error: spamCheck.error || 'Please check your details and try again.' }, { status: 400 })
     }
 
     const payload: Record<string, string> = {
@@ -106,9 +120,11 @@ export async function POST(req: NextRequest) {
       payload.variant_id = splVariants[splKeys[0]]
     }
 
+    if (isMonitoringCanary(body)) {
+      payload.test_mode = '1'
+    }
+
     // Add client IP and user agent
-    const clientIp = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || ''
-    const userAgent = req.headers.get('user-agent') || ''
     if (clientIp) {
       payload.client_ip = clientIp
       payload.clientIpAddress = clientIp
