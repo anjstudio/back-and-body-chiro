@@ -11,7 +11,8 @@ import { SpineIcon, SciaticaIcon, DiscIcon } from '@/components/Icons';
 // Rochester Hills, MI outer-ring city page (2026-12-04).
 // Drive times from OSRM routing without traffic to 55130 Van Dyke Ave #25, Shelby Charter Twp, MI 48317.
 const PAGE_URL = 'https://backandbodydoc.com/chiropractor-rochester-hills-mi';
-const TITLE = 'Chiropractor Near Rochester Hills, MI | Back and Body';
+const TITLE = 'Chiropractor Near Rochester Hills, MI';
+const OG_TITLE = 'Chiropractor Near Rochester Hills, MI | Back & Body Chiro';
 const DESCRIPTION =
   'Chiropractor at Van Dyke and 25 Mile, 10 to 17 minutes east of Rochester Hills, MI. Spinal decompression, SoftWave therapy, adjustments and massage. $67 exam.';
 
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     canonical: '/chiropractor-rochester-hills-mi',
   },
   openGraph: {
-    title: TITLE,
+    title: OG_TITLE,
     description: DESCRIPTION,
     url: PAGE_URL,
     siteName: 'Back and Body Chiropractic Center',
@@ -294,7 +295,7 @@ export default function ChiropractorRochesterHillsMiPage() {
               </h2>
             </div>
           </ScrollReveal>
-          <FAQAccordion items={faqItems} />
+          <FAQAccordion items={faqItems} withSchema={false} />
         </div>
       </section>
 
