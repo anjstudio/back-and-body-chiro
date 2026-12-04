@@ -26,6 +26,7 @@ function trackLeadEvent(name: string, params: Record<string, unknown>) {
 
 export default function BookingForm({ variant = 'full', defaultService }: BookingFormProps) {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [errorMsg, setErrorMsg] = useState('');
   // Spam time-trap: bots auto-submit near-instantly; humans take seconds.
   const [mountedAt] = useState(() => Date.now());
   const router = useRouter();
@@ -50,6 +51,7 @@ export default function BookingForm({ variant = 'full', defaultService }: Bookin
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus('submitting');
+    setErrorMsg('');
     const form = e.currentTarget;
     const data = new FormData(form);
 
@@ -71,6 +73,7 @@ export default function BookingForm({ variant = 'full', defaultService }: Bookin
       // Spam signals — checked server-side in /api/lead, stripped before CRM
       hp: (data.get('_gotcha') as string) || '',
       form_ts: mountedAt,
+      fill_ms: Date.now() - mountedAt,
     };
     // 90-day first touch (hooks.chiroflow.ai/lp/ft.js): adds ft_ts + ft_* keys; no-op if the script did not load
     attachFirstTouch(payload as Record<string, unknown>);
@@ -138,6 +141,8 @@ export default function BookingForm({ variant = 'full', defaultService }: Bookin
             : '/schedule-appointment'
         );
       } else {
+        const errData = await res.json().catch(() => null);
+        if (errData && typeof errData.error === 'string') setErrorMsg(errData.error);
         setStatus('error');
       }
     } catch {
@@ -219,7 +224,7 @@ export default function BookingForm({ variant = 'full', defaultService }: Bookin
         {status === 'submitting' ? 'Sending...' : 'Book My $67 Visit \u2192'}
       </button>
       {status === 'error' && (
-        <p className="text-red-500 text-sm mt-2 text-center">Something went wrong. Please try again or call (586) 207-1624.</p>
+        <p className="text-red-500 text-sm mt-2 text-center">{errorMsg || 'Something went wrong. Please try again or call (586) 207-1624.'}</p>
       )}
     </form>
   );
