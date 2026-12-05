@@ -141,6 +141,7 @@ export default function SoftwaveTherapyClintonTownshipMiPage() {
             <div className="grid md:grid-cols-[1.5fr_1fr] gap-12 items-center">
               <div className="prose-custom">
               <p>If you live in Clinton Township and have pain that will not settle down, SoftWave therapy may be worth a look. Back and Body Chiropractic Center is in neighboring Shelby Charter Township, in Vince and Joe's plaza at 25 Mile and Van Dyke. We do not have a Clinton Township office, but your community is part of the area we serve.</p>
+<p>{"Our clinic is located nearby, and you can read more about "}<Link href="/softwave-therapy-shelby-township-mi">{"SoftWave therapy in Shelby Charter Township"}</Link>{" and what each session involves."}</p>
               <p>SoftWave uses unfocused electrohydraulic shockwaves to trigger the body's own healing response. It is FDA 510(k) cleared for activation of connective tissue, treatment of pain and improving blood supply, and it involves no surgery, no medication and no recovery period.</p>
               </div>
               <div className="h-[400px] rounded-xl overflow-hidden relative shadow-sm">
